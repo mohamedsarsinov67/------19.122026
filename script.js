@@ -14,16 +14,7 @@ const main = [
     { title: "crucial", category: "озу", discript: "Озу для Пк", code: "24A", number: 1 },
     { title: "1660", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 }
 ];
-function POp (){
-    const yuy = filt.map((product) =>{
-        return product.title
-    })
-    yuy.forEach((pupies) =>{
-        const il = document.createElement("li");
-        il.textContent = ` имя:${pupies.title}`
-        show.append(il)
-    })
-}
+
 function Render() {
     mes.innerHTML = "";
 
@@ -40,12 +31,27 @@ function Render() {
         mes.append(li);
     });
 }
+function POp() {
+    show.innerHTML = ""; 
 
+    if (filt.length === 0) {
+        const il = document.createElement("li");
+        il.textContent = "имя не найдено";
+        show.append(il);
+        return;
+    }
+
+    filt.forEach((product) => {
+        const il = document.createElement("li");
+        il.textContent = `имя: ${product.title}`;
+        show.append(il);
+    });
+}
 
 Render();
-show.addEventListener("click", POp)
+show.addEventListener("click", POp);          
 button.addEventListener("click", Render);
-ButtonBySearch.addEventListener("click", search);
+ButtonBySearch.addEventListener("click", Render);
 cat.addEventListener("change", Render);
 search.addEventListener("input", Render);
 free.addEventListener("change", Render);
