@@ -5,7 +5,6 @@ const ButtonBySearch = document.getElementById("BySearch");
 const search = document.getElementById("search");
 const show = document.getElementById("Show");
 const free = document.getElementById("free");
-
 let filt = [];
 
 const main = [
@@ -17,30 +16,30 @@ const main = [
 
 function Render() {
     mes.innerHTML = "";
-
     filt = main.filter((pro) => {
         const ByCategory = cat.value === "" || cat.value === pro.category;
-        const BySearch = pro.code.toLowerCase().includes(search.value.toLowerCase());
+        const query = search.value.toLowerCase();
+        const BySearch = pro.title.toLowerCase().includes(query) ||
+            pro.discript.toLowerCase().includes(query) ||
+            pro.code.toLowerCase().includes(query);
         const ByFree = !free.checked || pro.number > 0;
         return ByCategory && BySearch && ByFree;
     });
-
     filt.forEach((el) => {
         const li = document.createElement("li");
         li.textContent = `название: ${el.title}, категория: ${el.category}, описание: ${el.discript}, код: ${el.code}, количество: ${el.number}`;
         mes.append(li);
     });
 }
-function POp() {
-    show.innerHTML = ""; 
 
+function POp() {
+    show.innerHTML = "";
     if (filt.length === 0) {
         const il = document.createElement("li");
         il.textContent = "имя не найдено";
         show.append(il);
         return;
     }
-
     filt.forEach((product) => {
         const il = document.createElement("li");
         il.textContent = `имя: ${product.title}`;
@@ -49,8 +48,8 @@ function POp() {
 }
 
 Render();
-show.addEventListener("click", POp);          
-button.addEventListener("click", Render);
+
+button.addEventListener("click", POp);
 ButtonBySearch.addEventListener("click", Render);
 cat.addEventListener("change", Render);
 search.addEventListener("input", Render);
