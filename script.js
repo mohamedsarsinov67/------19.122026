@@ -9,9 +9,9 @@ let filt = [];
 
 const main = [
     { title: "3060", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 },
-    { title: "5-5600", category: "процессоры", discript: "процессор для Пк", code: "24A", number: 1 },
+    { title: "5-5600", category: "процессоры", discript: "процессор для Пк", code: "24A", number: 0 },
     { title: "crucial", category: "озу", discript: "Озу для Пк", code: "24A", number: 1 },
-    { title: "1660", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 }
+    { title: "1660", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 0 }
 ];
 
 function Render() {
