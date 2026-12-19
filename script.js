@@ -9,10 +9,10 @@ const free = document.getElementById("free");
 let filt = [];
 
 const main = [
-    { title: "3060", category: "видеокарта", discript: "видеокарта для пк", code: "24A", number: 1 },
-    { title: "5-5600", category: "процесор", discript: "процессор для Пк", code: "24A", number: 1 },
+    { title: "3060", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 },
+    { title: "5-5600", category: "процессоры", discript: "процессор для Пк", code: "24A", number: 1 },
     { title: "crucial", category: "озу", discript: "Озу для Пк", code: "24A", number: 1 },
-    { title: "1660", category: "видеокарта", discript: "видеокарта для пк", code: "24A", number: 1 }
+    { title: "1660", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 }
 ];
 
 function Render() {
@@ -35,6 +35,7 @@ function Render() {
 Render();
 
 button.addEventListener("click", Render);
-ButtonBySearch.addEventListener("click", Render);
+ButtonBySearch.addEventListener("click", search);
 cat.addEventListener("change", Render);
 search.addEventListener("input", Render);
+free.addEventListener("change", Render);
