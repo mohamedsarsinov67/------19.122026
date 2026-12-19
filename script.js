@@ -14,7 +14,16 @@ const main = [
     { title: "crucial", category: "озу", discript: "Озу для Пк", code: "24A", number: 1 },
     { title: "1660", category: "видеокарты", discript: "видеокарта для пк", code: "24A", number: 1 }
 ];
-
+function POp (){
+    const yuy = filt.map((product) =>{
+        return product.title
+    })
+    yuy.forEach((pupies) =>{
+        const il = document.createElement("li");
+        il.textContent = ` имя:${pupies.title}`
+        show.append(il)
+    })
+}
 function Render() {
     mes.innerHTML = "";
 
@@ -32,8 +41,9 @@ function Render() {
     });
 }
 
-Render();
 
+Render();
+show.addEventListener("click", POp)
 button.addEventListener("click", Render);
 ButtonBySearch.addEventListener("click", search);
 cat.addEventListener("change", Render);
